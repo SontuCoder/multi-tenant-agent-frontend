@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
-import AppProviders from "@/providers/AppProviders";
+import { AuthProvider } from "@/providers/auth-provider";
+// @ts-expect-error CSS side-effect imports are processed by Next.js.
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "Multi-Tenant AI Platform",
-    description: "AI-powered document intelligence platform",
+  title: "Tenant Workspace | AI Agent Platform",
+  description: "Secure multi-tenant AI agent workspace",
 };
 
-export default function RootLayout({
-    children,
-}: Readonly<{
-    children: React.ReactNode;
-}>) {
-    return (
-        <html lang='en'>
-            <body>
-                <AppProviders>{children}</AppProviders>
-            </body>
-        </html>
-    );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body><AuthProvider>{children}</AuthProvider></body>
+    </html>
+  );
 }

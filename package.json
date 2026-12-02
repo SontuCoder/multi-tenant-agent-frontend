@@ -1,34 +1,32 @@
 {
-  "name": "multi-tenant-ai-frontend",
-  "version": "0.1.0",
+  "name": "multi-tenant-auth-frontend",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently -k -n NEXT,HEALTH -c blue,green \"next dev\" \"node scripts/health-check.mjs\"",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.9",
-    "@lottiefiles/dotlottie-react": "^0.22.3",
-    "axios": "^1.21.1",
-    "lucide-react": "^1.84.0",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-hook-form": "^7.92.0",
-    "zod": "^4.6.7"
+    "concurrently": "^10.0.7",
+    "lucide-react": "^1.85.0",
+    "next": "^15.5.29",
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "babel-plugin-react-compiler": "1.0.0",
-    "concurrently": "^10.0.7",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.7",
+    "eslint": "^9.29.0",
+    "eslint-config-next": "15.5.6",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.23"
+    }
   }
 }
