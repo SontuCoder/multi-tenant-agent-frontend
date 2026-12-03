@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/providers/auth-provider";
-// @ts-expect-error CSS side-effect imports are processed by Next.js.
 import "./globals.css";
 
 export const metadata: Metadata = {
