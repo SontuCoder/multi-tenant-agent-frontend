@@ -1,7 +1,9 @@
+import dotenv from "dotenv";
 
+// Load environment variables from project root
+dotenv.config({ path: ".env" });
 const HEALTH_URL =
-    process.env.BACKEND_HEALTH_URL ||
-    "https://multi-tenant-ai-agent-platform.onrender.com/api/health";
+    process.env.BACKEND_HEALTH_URL;
 
 const INTERVAL = 60 * 1000; // 60 seconds
 const TIMEOUT = 10 * 1000;  // 10 seconds
@@ -9,6 +11,7 @@ const TIMEOUT = 10 * 1000;  // 10 seconds
 let isChecking = false;
 
 async function checkBackendHealth() {
+    //console.log(`Health URL: ${HEALTH_URL}`)
     if (isChecking) return;
 
     isChecking = true;
@@ -40,7 +43,7 @@ async function checkBackendHealth() {
 }
 
 console.log("Starting backend health monitor...");
-console.log(`Health URL: ${HEALTH_URL}`);
+//console.log(`Health URL: ${HEALTH_URL}`);
 console.log("Check interval: 60 seconds");
 
 // Run immediately when the script starts.
